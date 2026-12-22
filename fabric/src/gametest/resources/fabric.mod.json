@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "comforts-test",
+  "version": "1.0.0",
+  "name": "Comforts Test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.illusivesoulworks.comforts.test.SleepTest"
+    ]
+  },
+  "depends": {
+    "comforts": "*"
+  }
+}

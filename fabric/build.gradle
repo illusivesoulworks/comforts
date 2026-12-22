@@ -37,6 +37,14 @@ sourceSets {
 
 fabricApi {
     configureDataGeneration()
+    // gradlew :fabric:runClientGameTest sleeps in a hammock and in a sleeping bag in a real client
+    configureTests {
+        createSourceSet = true
+        modId = "comforts-test"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
 }
 
 loom {
