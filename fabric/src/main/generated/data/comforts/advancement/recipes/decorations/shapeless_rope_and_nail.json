@@ -7,11 +7,7 @@
           "condition": "comforts:hammock_enabled"
         },
         {
-          "condition": "fabric:tags_populated",
-          "registry": "minecraft:item",
-          "values": [
-            "c:ropes"
-          ]
+          "condition": "comforts:ropes_tag_has_items"
         }
       ]
     }
@@ -30,7 +26,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:shapeless_rope_and_nail"
+        "recipes": "comforts:shapeless_rope_and_nail"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -114,7 +114,7 @@ public abstract class BaseComfortsBlock extends BedBlock implements SimpleWaterl
       }
       BedRule bedrule = level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos);
 
-      if (bedrule.explodes()) {
+      if (bedrule.destroyOnUse()) {
         bedrule.errorMessage().ifPresent(player::sendSystemMessage);
         level.removeBlock(pos, false);
         final BlockPos blockpos = pos.relative(state.getValue(FACING).getOpposite());

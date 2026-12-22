@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:hammock_orange"
+        "recipes": "comforts:hammock_orange"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

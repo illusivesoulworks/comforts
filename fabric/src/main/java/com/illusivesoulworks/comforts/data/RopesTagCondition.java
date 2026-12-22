@@ -36,8 +36,7 @@ public record RopesTagCondition() implements ResourceCondition {
     return registryInfoLookup
         .lookup(BuiltInRegistries.ITEM.key())
         .map(registry ->
-                 registry.getter()
-                     .get(ConventionalItemTags.ROPES)
+                 registry.get(ConventionalItemTags.ROPES)
                      .map(ropes -> ropes.isBound() && ropes.size() > 0)
                      .orElse(false))
         .orElse(false);

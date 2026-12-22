@@ -7,7 +7,7 @@
     "AccessorClockInstance",
     "AccessorPlayer",
     "AccessorServerClockManager",
-    "MixinCatLieOnBedGoal",
+    "MixinCatLieOnBlockGoal",
     "MixinCatRelaxOnOwnerGoal",
     "MixinCatSitOnBlockGoal",
     "MixinMoveToBlockGoal",

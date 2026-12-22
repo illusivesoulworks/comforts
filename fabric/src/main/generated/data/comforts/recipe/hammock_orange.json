@@ -5,7 +5,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "comforts:hammock",
   "key": {
     "#": "minecraft:orange_wool",
@@ -18,7 +17,6 @@
     " X "
   ],
   "result": {
-    "count": 1,
     "id": "comforts:hammock_orange"
   }
 }

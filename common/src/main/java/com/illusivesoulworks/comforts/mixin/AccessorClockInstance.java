@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.Map;
 
-@Mixin(ServerClockManager.ClockInstance.class)
+@Mixin(ServerClockManager.ServerClockInstance.class)
 public interface AccessorClockInstance {
 
   @Accessor

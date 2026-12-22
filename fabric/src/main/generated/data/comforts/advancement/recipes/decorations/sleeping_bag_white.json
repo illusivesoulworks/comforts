@@ -8,7 +8,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:sleeping_bag_white"
+        "recipes": "comforts:sleeping_bag_white"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

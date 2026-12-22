@@ -8,7 +8,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:hammock_white"
+        "recipes": "comforts:hammock_white"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

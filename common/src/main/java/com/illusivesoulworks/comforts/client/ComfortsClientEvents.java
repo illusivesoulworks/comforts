@@ -102,8 +102,8 @@ public class ComfortsClientEvents {
           final Block bed = player.level().getBlockState(bedPos).getBlock();
 
           if (bed instanceof SleepingBagBlock) {
-            player.attackAnim = 0.0f;
-            player.oAttackAnim = 0.0f;
+            playerState.currentSwing = null;
+            playerState.swingAnimation = 0.0f;
           }
         });
       }

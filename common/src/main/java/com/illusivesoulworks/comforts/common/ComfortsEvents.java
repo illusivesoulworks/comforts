@@ -118,7 +118,7 @@ public class ComfortsEvents {
   public static ClockTimeMarker getMarkerFromOverworldClock(Level level, ResourceKey<ClockTimeMarker> marker) {
     try {
       Holder<WorldClock> worldClock = level.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-      ServerClockManager.ClockInstance clockInstance = ((AccessorServerClockManager) level.clockManager()).callGetInstance(worldClock);
+      ServerClockManager.ServerClockInstance clockInstance = ((AccessorServerClockManager) level.clockManager()).callGetInstance(worldClock);
       Map<ResourceKey<ClockTimeMarker>, ClockTimeMarker> clocks = ((AccessorClockInstance) clockInstance).getTimeMarkers();
 
       if (marker == ClockTimeMarkers.WAKE_UP_FROM_SLEEP && clocks.get(ComfortsRegistry.WAKE_UP_FROM_SLEEP).ticks() > 0) {

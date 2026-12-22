@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:sleeping_bag_black"
+        "recipes": "comforts:sleeping_bag_black"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

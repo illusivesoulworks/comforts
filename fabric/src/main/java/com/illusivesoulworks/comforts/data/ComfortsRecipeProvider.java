@@ -8,14 +8,17 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.NullMarked;
 
@@ -29,29 +32,24 @@ public class ComfortsRecipeProvider extends FabricRecipeProvider {
 
   @Override
   protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider,
-                                                RecipeOutput recipeOutput) {
-    RecipeOutput hammockEnabled =
-        this.withConditions(recipeOutput, HammockEnabledCondition.INSTANCE);
-    RecipeOutput sleepingBagEnabled =
-        this.withConditions(recipeOutput, SleepingBagEnabledCondition.INSTANCE);
-    RecipeOutput ropesTagEnabled = this.withConditions(recipeOutput, ResourceConditions.and(
-        HammockEnabledCondition.INSTANCE, RopesTagCondition.INSTANCE));
-    return new Recipes(provider, recipeOutput, hammockEnabled, sleepingBagEnabled, ropesTagEnabled);
+                                                BootstrapContext<Recipe<?>> recipes,
+                                                BootstrapContext<Advancement> advancements) {
+    return new Recipes(recipes, advancements);
   }
 
-  public static class Recipes extends RecipeProvider {
+  public class Recipes extends RecipeProvider {
 
-    RecipeOutput hammockEnabled;
-    RecipeOutput sleepingBagEnabled;
-    RecipeOutput ropesTagEnabled;
+    private final RecipeOutput hammockEnabled;
+    private final RecipeOutput sleepingBagEnabled;
+    private final RecipeOutput ropesTagEnabled;
 
-    protected Recipes(HolderLookup.Provider registries, RecipeOutput output,
-                      RecipeOutput hammockEnabled, RecipeOutput sleepingBagEnabled,
-                      RecipeOutput ropesTagEnabled) {
-      super(registries, output);
-      this.hammockEnabled = hammockEnabled;
-      this.sleepingBagEnabled = sleepingBagEnabled;
-      this.ropesTagEnabled = ropesTagEnabled;
+    protected Recipes(BootstrapContext<Recipe<?>> recipes,
+                      BootstrapContext<Advancement> advancements) {
+      super(recipes, advancements);
+      this.hammockEnabled = withConditions(this.output, HammockEnabledCondition.INSTANCE);
+      this.sleepingBagEnabled = withConditions(this.output, SleepingBagEnabledCondition.INSTANCE);
+      this.ropesTagEnabled = withConditions(this.output, ResourceConditions.and(
+          HammockEnabledCondition.INSTANCE, RopesTagCondition.INSTANCE));
     }
 
     @Override

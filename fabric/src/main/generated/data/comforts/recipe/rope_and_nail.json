@@ -5,7 +5,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "comforts:rope_and_nail",
   "key": {
     "A": "#c:strings",

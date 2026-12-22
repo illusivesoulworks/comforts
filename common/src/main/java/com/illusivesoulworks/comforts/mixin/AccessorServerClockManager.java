@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface AccessorServerClockManager {
 
   @Invoker
-  ServerClockManager.ClockInstance callGetInstance(Holder<WorldClock> definition);
+  ServerClockManager.ServerClockInstance callGetInstance(Holder<WorldClock> definition);
 }

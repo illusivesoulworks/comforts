@@ -127,12 +127,14 @@ public abstract class BaseComfortsBlockEntityRenderer<T extends BaseComfortsBloc
                                             + bedRenderState.color.getName()));
     poseStack.pushPose();
     poseStack.translate(0.0D, 0.1875D, 0.0D);
-    poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+    poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
     poseStack.translate(0.5D, 0.5D, 0.5D);
-    poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F + bedRenderState.facing.toYRot()));
+    poseStack.rotate(Axis.ZP.rotationDegrees(180.0F + bedRenderState.facing.toYRot()));
     poseStack.translate(-0.5D, -0.5D, -0.5D);
+    final Model.Simple model =
+        bedRenderState.part == BedPart.HEAD ? this.headModel : this.footModel;
     nodeCollector.submitModel(
-        bedRenderState.part == BedPart.HEAD ? this.headModel : this.footModel,
+        model,
         Unit.INSTANCE,
         poseStack,
         bedRenderState.lightCoords,
@@ -140,9 +142,21 @@ public abstract class BaseComfortsBlockEntityRenderer<T extends BaseComfortsBloc
         -1,
         sprite,
         this.sprites,
-        0,
-        bedRenderState.breakProgress
+        0
     );
+
+    if (bedRenderState.breakProgress != null) {
+      nodeCollector.order(1).submitCrumblingOverlay(
+          model,
+          Unit.INSTANCE,
+          poseStack,
+          sprite.renderType(model.renderType()),
+          bedRenderState.lightCoords,
+          OverlayTexture.NO_OVERLAY,
+          -1,
+          bedRenderState.breakProgress
+      );
+    }
     poseStack.popPose();
   }
 }

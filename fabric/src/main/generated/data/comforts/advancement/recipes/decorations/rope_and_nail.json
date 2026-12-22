@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:rope_and_nail"
+        "recipes": "comforts:rope_and_nail"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

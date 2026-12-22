@@ -13,7 +13,6 @@
     }
   ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "comforts:rope_and_nail",
   "ingredients": [
     "#c:ingots/iron",

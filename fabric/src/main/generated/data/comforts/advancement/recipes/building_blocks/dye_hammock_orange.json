@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:dye_hammock_orange"
+        "recipes": "comforts:dye_hammock_orange"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

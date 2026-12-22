@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.ai.goal.CatLieOnBedGoal;
+import net.minecraft.world.entity.ai.goal.CatLieOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.animal.feline.Cat;
@@ -23,7 +23,7 @@ public class ComfortsMixinHooks {
   }
 
   public static boolean isApplicableGoal(MoveToBlockGoal goal, BlockState state) {
-    boolean catGoal = goal instanceof CatSitOnBlockGoal || goal instanceof CatLieOnBedGoal;
+    boolean catGoal = goal instanceof CatSitOnBlockGoal || goal instanceof CatLieOnBlockGoal;
     return catGoal && isValidCatBlock(state);
   }
 

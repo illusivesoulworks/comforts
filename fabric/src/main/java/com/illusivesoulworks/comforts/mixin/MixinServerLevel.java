@@ -38,12 +38,12 @@ public class MixinServerLevel {
   @Unique
   private long curTime;
 
-  @Inject(at = @At(value = "INVOKE", target = "net/minecraft/world/clock/ServerClockManager.moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Z"), method = "tick")
+  @Inject(at = @At(value = "INVOKE", target = "net/minecraft/world/clock/ServerClockManager.moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/clock/ServerClockManager$MoveResult;"), method = "tick")
   private void comforts$setTimeOfDayPre(BooleanSupplier haveTime, CallbackInfo ci) {
     curTime = ((ServerLevel) (Object) this).getDefaultClockTime();
   }
 
-  @Inject(at = @At(value = "INVOKE", target = "net/minecraft/world/clock/ServerClockManager.moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Z", shift = At.Shift.AFTER), method = "tick")
+  @Inject(at = @At(value = "INVOKE", target = "net/minecraft/world/clock/ServerClockManager.moveToTimeMarker(Lnet/minecraft/core/Holder;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/clock/ServerClockManager$MoveResult;", shift = At.Shift.AFTER), method = "tick")
   private void comforts$setTimeOfDayPost(BooleanSupplier haveTime, CallbackInfo ci) {
     ServerLevel world = (ServerLevel) (Object) this;
     long newTime = ComfortsEvents.getWakeTime(world, curTime);
