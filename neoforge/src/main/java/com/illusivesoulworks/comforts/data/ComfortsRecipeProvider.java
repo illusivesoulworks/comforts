@@ -4,17 +4,16 @@ import com.illusivesoulworks.comforts.ComfortsConstants;
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import javax.annotation.Nonnull;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.AndCondition;
@@ -22,8 +21,9 @@ import net.neoforged.neoforge.common.conditions.ICondition;
 
 public class ComfortsRecipeProvider extends RecipeProvider {
 
-  public ComfortsRecipeProvider(HolderLookup.Provider pRegistries, RecipeOutput recipeOutput) {
-    super(pRegistries, recipeOutput);
+  public ComfortsRecipeProvider(BootstrapContext<Recipe<?>> recipes,
+                                BootstrapContext<Advancement> advancements) {
+    super(recipes, advancements);
   }
 
   @Override
@@ -128,23 +128,5 @@ public class ComfortsRecipeProvider extends RecipeProvider {
         .group("comforts:hammock")
         .unlockedBy(getHasName(pWool), has(pWool))
         .save(pRecipeOutput.withConditions(HammockEnabledCondition.INSTANCE));
-  }
-
-  public static final class Runner extends RecipeProvider.Runner {
-
-    public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-      super(output, lookupProvider);
-    }
-
-    @Nonnull
-    protected RecipeProvider createRecipeProvider(@Nonnull HolderLookup.Provider lookupProvider,
-                                                  @Nonnull RecipeOutput output) {
-      return new ComfortsRecipeProvider(lookupProvider, output);
-    }
-
-    @Nonnull
-    public String getName() {
-      return "Comforts recipes";
-    }
   }
 }

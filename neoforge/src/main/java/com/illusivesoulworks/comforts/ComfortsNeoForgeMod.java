@@ -34,8 +34,6 @@ import com.illusivesoulworks.comforts.data.HammockEnabledCondition;
 import com.illusivesoulworks.comforts.data.RopesTagCondition;
 import com.illusivesoulworks.comforts.data.SleepingBagEnabledCondition;
 import com.mojang.serialization.MapCodec;
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
@@ -56,6 +54,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -92,26 +91,26 @@ public class ComfortsNeoForgeMod {
     eventBus.addListener(this::registerPayloadHandler);
     eventBus.addListener(this::creativeTab);
     eventBus.addListener(this::gatherData);
+    eventBus.addListener(this::gatherRegistryEntries);
   }
 
   private void gatherData(GatherDataEvent.Client evt) {
     DataGenerator generator = evt.getGenerator();
-    CompletableFuture<HolderLookup.Provider> lookupProvider = evt.getLookupProvider();
+    CompletableFuture<HolderLookup.Provider> lookupProvider = evt.getWorldLookupProvider();
     DataGenerator gen = evt.getGenerator();
     PackOutput packOutput = gen.getPackOutput();
     ComfortsBlockTagsProvider blockTagsProvider =
         new ComfortsBlockTagsProvider(packOutput, lookupProvider, ComfortsConstants.MOD_ID);
-    generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-                                                      List.of(
-                                                          new LootTableProvider.SubProviderEntry(
-                                                              ComfortsLootTableProvider::new,
-                                                              LootContextParamSets.BLOCK)),
-                                                      lookupProvider));
-    generator.addProvider(true, new ComfortsRecipeProvider.Runner(packOutput, lookupProvider));
     generator.addProvider(true, blockTagsProvider);
     generator.addProvider(true, new ComfortsItemTagProvider(packOutput, lookupProvider,
                                                             ComfortsConstants.MOD_ID));
     generator.addProvider(true, new ComfortsModelProvider(packOutput));
+  }
+
+  private void gatherRegistryEntries(GatherDataRegistryEntriesEvent evt) {
+    evt.lootTable(new LootTableProvider.SubProviderEntry(ComfortsLootTableProvider::new,
+                                                         LootContextParamSets.BLOCK))
+        .recipe(ComfortsRecipeProvider::new);
   }
 
   private void setup(final FMLCommonSetupEvent evt) {

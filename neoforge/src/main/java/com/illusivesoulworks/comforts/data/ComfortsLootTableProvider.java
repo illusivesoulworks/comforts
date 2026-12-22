@@ -6,9 +6,9 @@ import java.util.Collections;
 import javax.annotation.Nonnull;
 // MC 26.2: StatePropertiesPredicate moved into the advancements.predicates package.
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -18,13 +18,13 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ComfortsLootTableProvider extends BlockLootSubProvider {
 
-  public ComfortsLootTableProvider(HolderLookup.Provider provider) {
-    super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), provider);
+  public ComfortsLootTableProvider(LootTableSubProvider.Context output) {
+    super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), output);
   }
 
   @Override
@@ -45,7 +45,7 @@ public class ComfortsLootTableProvider extends BlockLootSubProvider {
             this.applyExplosionCondition(
                 block,
                 LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1.0F))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .add(
                         LootItem.lootTableItem(block)
                             .apply(
@@ -53,10 +53,10 @@ public class ComfortsLootTableProvider extends BlockLootSubProvider {
                                     .copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                     .include(DataComponents.CUSTOM_NAME))
                             .when(
-                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                    .setProperties(
-                                        StatePropertiesPredicate.Builder.properties()
-                                            .hasProperty(BedBlock.PART, BedPart.HEAD))
+                                MatchBlock.blockMatches(
+                                    this.blocks, block,
+                                    StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(BedBlock.PART, BedPart.HEAD))
                             )
                     )
             )

@@ -2,7 +2,6 @@ package com.illusivesoulworks.comforts.data;
 
 import com.mojang.serialization.MapCodec;
 import javax.annotation.Nonnull;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
@@ -14,20 +13,7 @@ public record RopesTagCondition() implements ICondition {
 
   @Override
   public boolean test(@Nonnull IContext context) {
-    boolean tagLoaded = context.isTagLoaded(Tags.Items.ROPES);
-
-    if (tagLoaded) {
-      return context
-          .registryAccess()
-          .lookup(BuiltInRegistries.ITEM.key())
-          .map(registry ->
-                   registry
-                       .get(Tags.Items.ROPES)
-                       .map(ropes -> ropes.isBound() && ropes.size() > 0)
-                       .orElse(false))
-          .orElse(false);
-    }
-    return false;
+    return !context.getTag(Tags.Items.ROPES).isEmpty();
   }
 
   @Nonnull
